@@ -1,0 +1,14 @@
+export function apiFieldErrors(error: ZodError): Record<string, string> {
+  const result: Record<string, string> = {};
+  for (const issue of error.issues) {
+    const key = issue.path[0];
+    if (typeof key === 'string' && !result[key]) {
+      result[key] = issue.message;
+    }
+  }
+  return result;
+}
+
+export function firstApiError(message: string): string {
+  return message;
+}
